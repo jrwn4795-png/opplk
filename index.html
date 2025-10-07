@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أبو القعقاع القيفي</title>
+<style>
+  body {
+    background: radial-gradient(circle at center, #000000, #111111);
+    color: #FFD700; /* ذهبي ملكي */
+    font-family: 'Cairo', sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 50px;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    font-size: 3em;
+    margin-bottom: 40px;
+    color: #FFD700;
+    text-shadow: 0 0 20px #FFD700, 0 0 40px #FFD700;
+    transition: all 0.7s ease;
+  }
+
+  .btn {
+    display: inline-block;
+    margin: 20px;
+    padding: 15px 35px;
+    font-size: 18px;
+    font-weight: bold;
+    color: black;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    background: linear-gradient(145deg, #FFD700, #FFA500);
+    box-shadow: 0 8px #999, 0 15px 20px rgba(255,215,0,0.2) inset;
+    transition: all 0.3s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px #666, 0 20px 25px rgba(255,215,0,0.3) inset;
+    text-shadow: 0 0 10px #FFD700;
+  }
+
+  .btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 5px #666;
+  }
+
+  .content {
+    font-size: 1.2em;
+    line-height: 1.8em;
+    color: #FFD700;
+    text-align: right;
+    direction: rtl;
+    display: none;
+    margin-top: 50px;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.8s ease;
+  }
+
+  .content.show {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .social-icons img {
+    width: 60px;
+    margin: 10px;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: transform 0.3s, filter 0.3s;
+  }
+
+  .social-icons img:hover {
+    transform: scale(1.3);
+    filter: drop-shadow(0 0 15px #FFD700);
+  }
+
+  #backBtn {
+    display: none;
+    margin-top: 30px;
+    padding: 12px 35px;
+    font-size: 16px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #FFD700, #FFA500);
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.4s ease;
+  }
+
+  #backBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #FFD700;
+  }
+
+  /* Typewriter effect */
+  .typewriter p {
+    display: inline-block;
+    overflow: hidden;
+    border-right: .15em solid #FFD700;
+    white-space: nowrap;
+    letter-spacing: 2px;
+    animation: typing 2s steps(40, end), blink .7s step-end infinite;
+  }
+
+  @keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+  }
+
+  @keyframes blink {
+    50% { border-color: transparent }
+  }
+</style>
+</head>
+<body>
+
+<div id="mainPage">
+  <h1>أبو القعقاع القيفي</h1>
+  <button class="btn" onclick="showButtons()">اضغط للتعريف</button>
+</div>
+
+<div id="buttonsPage" style="display:none;">
+  <button class="btn" onclick="showContent('name')">الاسم</button>
+  <button class="btn" onclick="showContent('bio')">السيرة الذاتية</button>
+  <button class="btn" onclick="showContent('social')">Social Media</button>
+</div>
+
+<div class="content typewriter" id="contentArea"></div>
+
+<button id="backBtn" onclick="goBack()">الرجوع</button>
+
+<script>
+function showButtons() {
+  document.getElementById('mainPage').style.display = 'none';
+  document.getElementById('buttonsPage').style.display = 'block';
+}
+
+function showContent(type) {
+  const mainPage = document.getElementById('mainPage');
+  const buttonsPage = document.getElementById('buttonsPage');
+  const contentArea = document.getElementById('contentArea');
+  const backBtn = document.getElementById('backBtn');
+
+  mainPage.style.display = 'none';
+  buttonsPage.style.display = 'none';
+  contentArea.classList.remove('show');
+
+  let content = '';
+  if(type === 'name') {
+    content = '<p>جرعون علي عبدربه عباد الأحمدي</p>';
+  } else if(type === 'bio') {
+    content = `<p>السيرة الذاتية<br>
+    العمر: 19 عامًا<br>
+    البلد: اليمن/البيضاء/المتار<br>
+    السكن: مأرب<br>
+    درس إلى الصف السادس في قريته المتار ثم انتقل إلى مأرب وأكمل الثانوية فيها ثم انتقل إلى مركز الهدى بحريب ودرس في البرنامج العلمي سنتين</p>`;
+  } else if(type === 'social') {
+    content = `<p>Social Media</p>
+    <div class="social-icons">
+      <a href="tel:+967776695374" target="_blank">
+        <img src="https://img.icons8.com/color/96/000000/phone.png" alt="Phone">
+      </a>
+      <a href="https://wa.me/967776695374" target="_blank">
+        <img src="https://img.icons8.com/color/96/000000/whatsapp.png" alt="WhatsApp">
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=61558783602045" target="_blank">
+        <img src="https://img.icons8.com/color/96/000000/facebook-new.png" alt="Facebook">
+      </a>
+      <a href="https://www.tiktok.com/@aboalgagaa.alahmedi711?_t=ZS-90M3gd9fOke&_r=1" target="_blank">
+        <img src="https://img.icons8.com/color/96/000000/tiktok--v1.png" alt="TikTok">
+      </a>
+      <a href="https://x.com/aboalgagaa711?t=DMqlYx-eWHwK8zAPDRicdg&s=09" target="_blank">
+        <img src="https://img.icons8.com/color/96/000000/twitter--v1.png" alt="Twitter">
+      </a>
+    </div>`;
+  }
+
+  contentArea.innerHTML = content;
+  contentArea.style.display = 'block';
+  setTimeout(() => contentArea.classList.add('show'), 50);
+
+  backBtn.style.display = 'inline-block';
+}
+
+function goBack() {
+  const contentArea = document.getElementById('contentArea');
+  const backBtn = document.getElementById('backBtn');
+  const mainPage = document.getElementById('mainPage');
+  const buttonsPage = document.getElementById('buttonsPage');
+
+  contentArea.classList.remove('show');
+  setTimeout(() => {
+    contentArea.style.display = 'none';
+    mainPage.style.display = 'block';
+    buttonsPage.style.display = 'block';
+    backBtn.style.display = 'none';
+  }, 500);
+}
+</script>
+
+</body>
+</html>
